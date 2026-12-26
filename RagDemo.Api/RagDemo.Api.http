@@ -1,0 +1,10 @@
+POST http://localhost:5000/api/documents
+Content-Type: application/json
+
+{ "text": "Our office opens at 9 AM.\n\nEmployees get 20 days of paid leave per year." }
+
+###
+POST http://localhost:5000/api/chat
+Content-Type: application/json
+
+{ "question": "How many leave days do I get?" }
