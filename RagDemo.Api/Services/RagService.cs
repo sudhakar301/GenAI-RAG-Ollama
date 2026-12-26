@@ -15,18 +15,18 @@ public class RagService(
         foreach (var part in parts)
         {
             var vector = await embedder.GenerateVectorAsync("search_document: " + part, cancellationToken: ct);
-            store.Add(new Chunk(part, vector.ToArray()));
+            await store.AddAsync(new Chunk(part, vector.ToArray()), ct);
         }
-        return new IngestResponse(parts.Count, store.Count);
+        return new IngestResponse(parts.Count, await store.CountAsync(ct));
     }
 
     public async Task<AskResponse> AskAsync(string question, CancellationToken ct)
     {
-        if (store.Count == 0)
+        if (await store.CountAsync(ct) == 0)
             return new AskResponse("No documents yet. Add some first.", []);
 
         var query = await embedder.GenerateVectorAsync("search_query: " + question, cancellationToken: ct);
-        var sources = store.Search(query.ToArray(), 3).Select(c => c.Text).ToList();
+        var sources = await store.SearchAsync(query.ToArray(), 3, ct);
 
         var prompt = $"""
             Answer using only the context below.

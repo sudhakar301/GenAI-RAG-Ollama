@@ -4,7 +4,8 @@ namespace RagDemo.Api.Services;
 
 public interface IVectorStore
 {
-    int Count { get; }
-    void Add(Chunk chunk);
-    IReadOnlyList<Chunk> Search(float[] query, int top);
+    Task<int> CountAsync(CancellationToken ct);
+    Task AddAsync(Chunk chunk, CancellationToken ct);
+    Task<IReadOnlyList<string>> SearchAsync(float[] query, int top, CancellationToken ct);
+
 }

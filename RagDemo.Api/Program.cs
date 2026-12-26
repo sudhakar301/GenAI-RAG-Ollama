@@ -10,7 +10,8 @@ builder.Services.AddSingleton<IChatClient>(new OllamaApiClient(url, ollama["Chat
 builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(
     new OllamaApiClient(url, ollama["EmbeddingModel"]!));
 
-builder.Services.AddSingleton<IVectorStore, InMemoryVectorStore>();
+//builder.Services.AddSingleton<IVectorStore, InMemoryVectorStore>();
+builder.Services.AddSingleton<IVectorStore, SqlVectorStore>();
 builder.Services.AddSingleton<ITextChunker, ParagraphChunker>();
 builder.Services.AddScoped<IRagService, RagService>();
 builder.Services.AddControllers();
